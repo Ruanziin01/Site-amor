@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Pra Você 🤍</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    text-align: center;
+}
+
+/* TELAS */
+.tela {
+    position: absolute;
+    width: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: all 1s ease;
+}
+
+.hidden {
+    opacity: 0;
+    transform: translateX(100%);
+}
+
+/* CORAÇÃO */
+.coracao {
+    font-size: 80px;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* BOTÃO */
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: white;
+    color: black;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+/* FOTO */
+img {
+    max-width: 280px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px white;
+    animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* TEXTO */
+.texto {
+    max-width: 85%;
+    margin: auto;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* CORAÇÕES */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: subir 5s linear infinite;
+}
+
+@keyframes subir {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- TELA 1 -->
+<div id="tela1" class="tela">
+    <div class="coracao">🤍</div>
+    <p>Quero te falar uma coisa…</p>
+    <button onclick="iniciar()">clique aqui</button>
+</div>
+
+<!-- TELA 2 -->
+<div id="tela2" class="tela hidden">
+    <img src="foto.jpg">
+    <div class="texto" id="texto"></div>
+</div>
+
+<!-- MÚSICA -->
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let textoCompleto = `O meu amorzinhoooooooooo, vc sabia q te amo muitoooooooooooooooooooo, na verdade, eu nem sei mais explicar com palavras o tamanho dq eu sinto, porque parece que te amo já ficou pequeno demais pra tudo que eu sinto por você, eu te vivo, te sinto, te carrego comigo em cada pensamento, em cada sorriso bobo, em cada momento do meu dia, mas até te vivo é pequeno acredita,
+te amo de corpo e alma sabia, porque o corpo sente sua falta, sente sua presença, sente seu carinho, mais a alma conecta com você, e guarda esse amor todo, percebo cada vez mais q não foi por acaso, como se fosse algo que já tava escrito, como se a gente tivesse que se encontrar de qualquer jeito,
+e sério, desde que você entrou na minha vida, eu me tornei o homem mais feliz desse mundo, não foi algo pequeno, foi uma mudança enorme parece que tudo ganhou mais sentido, mais cor, mais alegria, antes podia até estar tudo normal, mais depois de você, tudo ficou especial,
+você não virou minha primeira opção, você virou minha prioridade, meu pensamento constante, minha vontade de fazer dar certo, minha vida ganhou mais cor, mais felicidade, mais sentido… você simplesmente transformou tudo em mim, repeti pra te mostrar o quão forte é, eu falo isso com o coração aberto, porque é a mais pura verdade amor,
+eu nunca senti uma conexão assim com ninguém, nunca senti uma paixão tão forte, tão intensa, tão verdadeira como essa que eu sinto por vc, é diferente de tudo, é algo que cresce a cada dia mais, que me faz ter ainda mais certeza de que é você, você é a mulher da minha vida, e pra minha vida,
+quando eu olho pra gente, eu não vejo coincidência, eu só vejo destino, vejo propósito, vejo duas pessoas que se encontraram no meio de tanta coisa pra viver ua coisa única, nada disso aqui tá sendo por acaso, eu tenho certeza disso,
+eu espero de todo o meu coração que o nosso relacionamento prospere, cresça, fique cada vez mais forte amor, porque eu quero construir algo lindo com você, uma familia, uma vida, quero te fazer a mulher mais feliz desse mundo, ou pelo menos tentar todos os dias, com tudo que eu tenho,
+quero sempre te apoiar, te amar, te cuidar, te proteger, estar com você nos momentos bons e principalmente nos difíceis, quero caminhar do seu lado, segurar sua mão e nunca soltar, independente do que acontecer daqui pra frente,
+quero te tratar como a princesa que você é, mas também como a mulher incrível, forte, especial, importantissima e maravilhosa que você se tornou na minha vida, quero estar sempre do seu lado, te lembrando do quanto você é importante, do quanto eu te vivo, do quanto você faz diferença na minha vida,
+e se depender de mim, eu vou lutar todos os dias por nós, vou fazer dar certo, vou valorizar cada detalhe, cada momento, cada sorriso seu, cada momento nosso,
+porque você não é só alguém que eu amo amor, você é alguém que eu escolho todos os dias, sem a minima duvida,
+eu te amo mais do que ontem, e menos que amanhã.
+
+TE VIVOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOO 🤍
+`;
+
+let i = 0;
+
+function iniciar() {
+    // trocar tela
+    document.getElementById("tela1").classList.add("hidden");
+    document.getElementById("tela2").classList.remove("hidden");
+
+    // tocar música (agora funciona pq é clique)
+    let musica = document.getElementById("musica");
+    musica.volume = 0.5;
+    musica.play();
+
+    escreverTexto();
+    criarCoracoes();
+}
+
+function escreverTexto() {
+    if (i < textoCompleto.length) {
+        document.getElementById("texto").innerHTML += textoCompleto.charAt(i);
+        i++;
+        setTimeout(escreverTexto, 30);
+    }
+}
+
+function criarCoracoes() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "🤍";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
